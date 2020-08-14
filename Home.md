@@ -18,7 +18,7 @@ The following programs and packages are required to run and build Sketch from th
 === Dependencies - Linux (OpenSuSE, Ubuntu, Fedora, Debian, Mandrivia) ===
 * Install [[http://maven.apache.org/download.html | Maven]]. Make sure you have 2.2.1 or later (even 2.2.0 does not work).
 ** add Maven's bin folder to your PATH
-* Install C++ compilers and Mercurial. For {{http://bytebucket.org/gatoatigrado/sketch-frontend/wiki/images/opensuse_icon.png | }} OpenSuSE, run
+* Install C++ compilers and Mercurial. For OpenSuSE, run
 
 {{{
 #!bash
@@ -26,7 +26,7 @@ sudo zypper install -t pattern "devel_C_C++" "devel_java"
 sudo zypper install java-1_6_0-openjdk-devel mercurial
 }}}
 
-* {{http://bytebucket.org/gatoatigrado/sketch-frontend/wiki/images/ubuntu_icon.png | }} For Ubuntu, run
+* For Ubuntu, run
 
 {{{
 #!bash
@@ -65,8 +65,9 @@ brew install mercurial automake autoconf libtool maven
 * Check out the source code by cloning it from the repository. Note that there are two seperate repositories.
 {{{
 #!bash
-hg clone https://bitbucket.org/gatoatigrado/sketch-backend
-hg clone https://bitbucket.org/gatoatigrado/sketch-frontend
+git clone https://github.com/asolarlez/sketch-backend.git
+git clone https://github.com/asolarlez/sketch-frontend.git
+
 }}}
 * Configure and compile the sketch-backend. Optionally replace the "2" on the last line with the number of cores your machine has. //For Windows users, run the commands in the Cygwin shell (not in DOS)//.
 {{{
