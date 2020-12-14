@@ -22,7 +22,9 @@ The following programs and packages are required to run and build Sketch from th
 
 {{{
 #!bash
+
 sudo zypper install -t pattern "devel_C_C++" "devel_java"
+
 sudo zypper install java-1_6_0-openjdk-devel mercurial
 }}}
 
@@ -30,6 +32,7 @@ sudo zypper install java-1_6_0-openjdk-devel mercurial
 
 {{{
 #!bash
+
 sudo aptitude install build-essential autoconf libtool flex bison mercurial maven
 }}}
 
@@ -51,12 +54,14 @@ The actual name of the package is in the rightmost column. Also, **make sure you
 Download [[http://www.macports.org/install.php|MacPorts]], and install Mercurial with
 {{{
 #!bash
+
 sudo port -v install mercurial
 }}}
 
 Another option is [[http://brew.sh|Homebrew]]
 {{{
 #!bash
+
 brew install mercurial automake autoconf libtool maven
 }}}
 
@@ -65,28 +70,39 @@ brew install mercurial automake autoconf libtool maven
 * Check out the source code by cloning it from the repository. Note that there are two seperate repositories.
 {{{
 #!bash
+
 git clone https://github.com/asolarlez/sketch-backend.git
+
 git clone https://github.com/asolarlez/sketch-frontend.git
 
 }}}
 * Configure and compile the sketch-backend. Optionally replace the "2" on the last line with the number of cores your machine has. //For Windows users, run the commands in the Cygwin shell (not in DOS)//.
 {{{
 #!bash
+
 cd sketch-backend
+
 bash autogen.sh
+
 ./configure
+
 make -j2
+
 }}}
 * In some versions of linux you may get an error that says:
 ./configure: line 2715: syntax error near unexpected token `shared'
+
 ./configure: line 2715: `LT_INIT(shared static)'
 If you are getting this error, comment out the line that says LT_INIT in the ./configure file
 
 * The frontend will compile when you try to run something. You should be able to run Sketch to synthesize a program. //For Windows users, run the following in the Cygwin shell//. Try to the following command
 {{{
 #!bash
+
 cd ../sketch-frontend
+
 make run-local-seq EXEC_ARGS="src/test/sk/seq/miniTest1.sk"
+
 }}}
 
 
@@ -97,7 +113,9 @@ You should be able to install SKETCH by running this command from directory sket
 
 {{{
 #!bash
+
 cd ../sketch-frontend
+
 make system-install DESTDIR=/usr/bin SUDOINSTALL=1
 }}}
 
@@ -111,12 +129,19 @@ from the command line
 If you want to run without installing, you may want to create an alias for the above, by adding the following to ~~/.bashrc or ~~/.zshrc,
 {{{
 #!bash
+
 export SKETCH_HOME=~/<path to sketch-frontend>
+
 function skdev () {
+
     export MAVEN_OPTS="-XX:MaxPermSize=256m -Xms40m -Xmx600m -ea -server"
+
     mvn -o -f "${SKETCH_HOME}"/pom.xml -e compile exec:java \
+
       -Dexec.mainClass=sketch.compiler.main.seq.SequentialSketchMain \
+
       -Dexec.args="$*"
+
 }
 
 }}}
