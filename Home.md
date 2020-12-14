@@ -26,6 +26,7 @@ The following programs and packages are required to run and build Sketch from th
 sudo zypper install -t pattern "devel_C_C++" "devel_java"
 
 sudo zypper install java-1_6_0-openjdk-devel mercurial
+
 }}}
 
 * For Ubuntu, run
@@ -34,6 +35,7 @@ sudo zypper install java-1_6_0-openjdk-devel mercurial
 #!bash
 
 sudo aptitude install build-essential autoconf libtool flex bison mercurial maven
+
 }}}
 
 === Dependencies - Windows ===
@@ -56,6 +58,7 @@ Download [[http://www.macports.org/install.php|MacPorts]], and install Mercurial
 #!bash
 
 sudo port -v install mercurial
+
 }}}
 
 Another option is [[http://brew.sh|Homebrew]]
@@ -63,6 +66,7 @@ Another option is [[http://brew.sh|Homebrew]]
 #!bash
 
 brew install mercurial automake autoconf libtool maven
+
 }}}
 
 === Building ===
@@ -117,16 +121,22 @@ You should be able to install SKETCH by running this command from directory sket
 cd ../sketch-frontend
 
 make system-install DESTDIR=/usr/bin SUDOINSTALL=1
+
 }}}
 
 Once you install, you will be able to use sketch by calling 
+
 {{{
+
 $ sketch
+
 }}}
+
 from the command line
 
 === Running without installing ===
 If you want to run without installing, you may want to create an alias for the above, by adding the following to ~~/.bashrc or ~~/.zshrc,
+
 {{{
 #!bash
 
