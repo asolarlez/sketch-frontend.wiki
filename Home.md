@@ -1,7 +1,5 @@
 # Installation
 
-<<toc>>
-
 ## Easy to install tar-ball
 
 The easiest way to install Sketch is to download this tar-ball corresponding to the latest stable release of sketch: 
