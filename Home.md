@@ -1,8 +1,8 @@
-= Installation =
+# Installation
 
 <<toc>>
 
-== Easy to install tar-ball ==
+## Easy to install tar-ball
 
 The easiest way to install Sketch is to download this tar-ball corresponding to the latest stable release of sketch: 
 
@@ -11,11 +11,11 @@ http://people.csail.mit.edu/asolar/sketch-1.7.5.tar.gz
 The README inside the file contains the detailed instructions to build and set up the synthesizer. The instructions below are for people who want to build directly from the repository, but they require a bit more setup than building from the standard release.
 
 
-== Install from source ==
+## Install from source
 
 The following programs and packages are required to run and build Sketch from the source code. If you are one of the supported platforms and just want to run Sketch, then we suggest using the binaries or one-click installers.
 
-=== Dependencies - Linux (OpenSuSE, Ubuntu, Fedora, Debian, Mandrivia) ===
+### Dependencies - Linux (OpenSuSE, Ubuntu, Fedora, Debian, Mandrivia)
 * Install [[http://maven.apache.org/download.html | Maven]]. Make sure you have 2.2.1 or later (even 2.2.0 does not work).
     * add Maven's bin folder to your PATH
 * Install C++ compilers and Mercurial. For OpenSuSE, run  
@@ -30,7 +30,7 @@ sudo zypper install java-1_6_0-openjdk-devel mercurial
 sudo aptitude install build-essential autoconf libtool flex bison mercurial maven
 ```
 
-=== Dependencies - Windows ===
+### Dependencies - Windows
 * Install Java, as above.
     * Add a **JAVA_HOME** variable, with the value of your Java installation directory, e.g. "C:\Program Files (x86)\Java\jdk1.6.0_18".  Needed by maven (see below).
     * To add the environment variable, go to Start > "View advanced system settings" > "Environment Variables" > "System variables".
@@ -43,7 +43,7 @@ sudo aptitude install build-essential autoconf libtool flex bison mercurial mave
     * The actual name of the package is in the rightmost column. Also, **make sure you don't hit "enter"** until after you have selected all the packages, since that will start the install.
 * Install [[http://tortoisehg.bitbucket.org/ | Tortoise Hg]] (comes with Mercurial). 
 
-=== Dependencies - Mac ===
+### Dependencies - Mac
 
 * Download [[http://www.macports.org/install.php|MacPorts]], and install Mercurial with
 ```console
@@ -56,7 +56,7 @@ sudo port -v install mercurial
 brew install mercurial automake autoconf libtool maven
 ```
 
-=== Building ===
+### Building
 
 * Check out the source code by cloning it from the repository. Note that there are two seperate repositories. Run:
 ```console
@@ -83,7 +83,7 @@ cd ../sketch-frontend
 make run-local-seq EXEC_ARGS="src/test/sk/seq/miniTest1.sk"
 ```
 
-=== Local system installation ===
+### Local system installation
 
 * You should be able to install SKETCH by running this command from directory sketch-frontend
 ```console
@@ -96,7 +96,7 @@ make system-install DESTDIR=/usr/bin SUDOINSTALL=1
 sketch <INSERT PATH TO FILE HERE>
 ```
 
-=== Running without installing ===
+### Running without installing
 
 If you want to run without installing, you may want to create an alias for the above, by adding the following to ~~/.bashrc or ~~/.zshrc,
 
@@ -110,10 +110,10 @@ function skdev () {
 }
 ```
 
-== Using the Backend Extensions ==
+### Using the Backend Extensions
 
 Instructions at https://docs.google.com/document/pub?id=1sr_VA922fuHDvs4lHHAW-R1NsSX_1L1bq3NKFtX4Rbg .
 
-== Advanced building ==
+### Advanced building
 
 Please see the [[Development/Building|Development Building]] page for information about how to build packages containing (a) sketch launcher scripts (b) a hybrid Java binary / C++ source, which helps for running SKETCH on servers.
