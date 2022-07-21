@@ -83,11 +83,18 @@ make run-local-seq EXEC_ARGS="src/test/sk/seq/miniTest1.sk"
 
 ### Local system installation
 
-* You should be able to install SKETCH by running this command from directory sketch-frontend
+You should be able to install SKETCH by running this command from directory sketch-frontend
+* For Linux and Windows: 
 ```console
 cd ../sketch-frontend
 make system-install DESTDIR=/usr/bin SUDOINSTALL=1
 ```
+* For Mac: 
+```console
+cd ../sketch-frontend
+make system-install-mac DESTDIR=/usr/bin SUDOINSTALL=1
+```
+In case you get permission errors, try with sudo, or change the DESTDIR.
 
 * Once you install, you will be able to use sketch from the command line using the command 
 ```console
